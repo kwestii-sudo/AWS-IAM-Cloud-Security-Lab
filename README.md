@@ -186,6 +186,7 @@ aws-iam-cloud-security-lab/
 ---
 
 **Project:** [Cloud Security with AWS IAM — NextWork](https://nextwork.ai/projects/51a5fd24-7458-58a6-8653-9b90119a0e4a)  
+**Project documentation:** [My completed NextWork — Cloud Security with AWS IAM project](https://nextwork.ai/kelvin-wii/docs/51a5fd24-7458-58a6-8653-9b90119a0e4a?s=rs3vztun)  
 **Author:** Kelvin Westbrook II
 
 *All six screenshots were redacted and committed in `screenshots/`. Never publish temporary passwords, access keys, account IDs, or unreviewed authorization messages.*
