@@ -138,6 +138,17 @@ AWS initiated a stop operation on the development instance. The screenshot also 
 
 In the simulator, I set `ec2:ResourceTag/Env` to `development`. The `StopInstances` action was allowed and `DeleteTags` was denied. This was a safer way to check these actions than repeating disruptive operations on live instances. **This screenshot does not show a separate simulation of production's stop permission; that outcome was demonstrated by the actual console test above.**
 
+## Troubleshooting and analyst workflow
+
+| Observation or design issue | Interpretation or response |
+| --- | --- |
+| Intern dashboard shows access-denied panels | Limited permissions can deny individual console API requests without preventing sign-in. Check the denied action and policy rather than broadly granting access. |
+| Same stop action differs by environment | Compare the target resource's Env tag and applicable identity policy. Production denial is intended security behavior. |
+| Tag modification could undermine the environment condition | Explicit denial of tag creation/deletion protects labels used by the policy. The simulator verifies the selected DeleteTags decision. |
+| Live permission test changes instance state | Prefer repeatable simulator checks before authorized live validation. |
+
+**Real-world relevance:** An IAM analyst can translate an access request into specific actions, resources and conditions, evaluate explicit and implicit denies, validate positive and negative cases, and document the outcome for access review. This lab verifies a development/production stop decision and selected simulated actions, not all EC2 permissions. In production, I would narrow actions and test missing tags and overlapping policies.
+
 ## Security lessons learned
 
 - **IAM groups centralize permission administration.** Assigning permissions to the intern group reduces the need to manage each user's policy separately.
